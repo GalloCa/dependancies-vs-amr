@@ -1,12 +1,33 @@
-"""evaluation quantitative et qualitative - stats"""
+"""Module evaluate : évalue le pipeline de comparaison de paires de phrases
+(phr_a / phr_b) en deux systèmes : dépendances (spaCy) et AMR (amrlib).
+Il mesure si chaque système extrait le même triplet (agent, action, patient)
+pour les deux phrases d'une paire (invariance), puis compare les deux systèmes
+avec un test statistique.
 
+Métriques calculées :
+    - overlap lexical : indice de Jaccard sur les lemmes de mots pleins
+    - SMATCH F1 : similarité entre les graphes AMR de A et de B
+    - couverture, invariance stricte et invariance souple, pour dep et amr
+    - témoin négatif : taux d'accord obtenu par hasard (B permuté)
+    - test de McNemar exact entre dep et amr (invariance stricte)
+
+Entrées :
+    tsv_path     : TSV du pipeline (colonnes phr_a, phr_b, pair_id et
+                   agent/action/patient_{dep|amr}_phr_{a|b})
+    amr_txt_path : fichier graphes_amr.txt (optionnel, cherché automatiquement)
+
+Sorties (dossier output/) : evaluation_failures.tsv, evaluation_metrics.tsv,
+evaluation_summary.tsv
+
+Utilisation : python evaluate.py [corpus.tsv] [graphes_amr.txt]
+"""
+
+# Modules
 import os
-import io 
 import sys
 import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
-
 
 try:
     import spacy
@@ -24,11 +45,11 @@ except ImportError:
     sys.path = _saved_path
     smatch = None
 
-
+# Pronoms indéfinis traités comme "absence d'information" par clean_val
 PRONOMS_VAGUE = {"someone", "somebody", "anyone", "anybody", "something"} 
 
 def norm(lemma):
-    """Harmonise les anomalies de surface (ex. rid vs ride)."""
+    """Normalise un lemme pour comparer deux formes proches."""
     if not isinstance(lemma, str):
         return lemma
     lemma = lemma.lower().strip()
@@ -36,7 +57,14 @@ def norm(lemma):
 
 
 def clean_val(val):
-    """Nettoyage et suppression des pronoms indéfinis pour l'invariance souple."""
+    """Nettoie une valeur de triplet lue dans le TSV.
+
+    Reçoit une valeur (str, None ou NaN) ; renvoie la valeur en minuscules et
+    sans espaces, ou None si elle est vide, NaN, "none", "null" ou un pronom
+    indéfini de PRONOMS_VAGUE (someone, something...). Ces pronoms n'apportent
+    pas d'information, donc on les traite comme une omission, ce qui permet
+    l'invariance souple.
+    """
     if pd.isna(val) or str(val).strip().lower() in ("none", "null", ""):
         return None
     v = str(val).strip().lower()
@@ -44,12 +72,11 @@ def clean_val(val):
 
 
 def ic(arr, n_boot=10000):
-    """Calcule l'intervalle de confiance à 95 % par bootstrap."""
+    """Calcule un intervalle de confiance à 95 % par bootstrap."""
     arr = np.asarray(arr, dtype = float)
     if len(arr) == 0 :
         return 0.0, 0.0
     rng = np.random.default_rng(42)
-    np.random.seed(42)
     means = [
         np.mean(rng.choice(arr, size=len(arr), replace=True))
         for _ in range(n_boot)
@@ -58,7 +85,7 @@ def ic(arr, n_boot=10000):
 
 
 def overlap_lexical(sent_a, sent_b, nlp):
-    """Indice de Jaccard sur les lemmes de mots pleins."""
+    """Mesure le recouvrement lexical entre deux phrases (indice de Jaccard)."""
     if pd.isna(sent_a) or pd.isna(sent_b) : 
         return np.nan
     lemmas_a = {
@@ -115,10 +142,16 @@ def load_amr_graphs(amr_txt_path):
     
     return graphs
 
-
-
 def smatch_f1(amr_a, amr_b):
-    """Calcule le score F1 SMATCH entre deux graphes AMR prédits (smatch 1.0.4)."""
+    """Calcule le score F1 SMATCH entre deux graphes AMR prédits (smatch 1.0.4).
+    
+    Reçoit deux graphes AMR au format texte (str) ; renvoie un float entre 0 et 1
+    (proportion de triplets du graphe alignés au mieux entre les deux).
+    Renvoie NaN si smatch n'est pas installé, si un graphe est manquant ou si
+    SMATCH plante (l'erreur n'est affichée qu'une seule fois), et 0.0 si un
+    graphe est vide après nettoyage. Le cache interne de smatch est vidé entre
+    deux paires pour éviter que les résultats ne se mélangent.
+    """
     if smatch is None or not amr_a or not amr_b or pd.isna(amr_a) or pd.isna(amr_b):
         return np.nan
 
@@ -143,6 +176,23 @@ def smatch_f1(amr_a, amr_b):
 
 
 def evaluate_pipeline(tsv_path, amr_txt_path=None):
+    """ Évalue le pipeline complet et exporte les résultats.
+
+    Reçoit le chemin du TSV du pipeline (str) et, en option, celui du fichier
+    de graphes AMR (str) ; ne renvoie rien (affiche le rapport et écrit trois
+    fichiers dans output/). Lève FileNotFoundError si le TSV n'existe pas.
+
+    Étapes :
+        1. overlap lexical (si spaCy et en_core_web_sm sont disponibles)
+        2. SMATCH F1 entre AMR_A et AMR_B (si smatch et le fichier de graphes
+           sont disponibles)
+        3. pour dep puis amr : couverture, invariance stricte, invariance
+           souple et témoin négatif
+        4. analyse croisée selon que dep et/ou amr réussissent
+        5. test de McNemar exact sur l'invariance stricte
+        6. exports : échecs, métriques par paire, résumé global
+
+    """
     if not os.path.exists(tsv_path):
         raise FileNotFoundError(f"Fichier introuvable : {tsv_path}")
     
@@ -229,13 +279,13 @@ def evaluate_pipeline(tsv_path, amr_txt_path=None):
             triplets_a.append((agt_a, act_a, pat_a))
             triplets_b.append((agt_b, act_b, pat_b))
 
-            # Couverture = au moins une action et un argument trouvés sur A et B
+            # Couverture = aune action + au moins un argument trouvés  des deux côtés (A et B)
             couv = (act_a is not None and (agt_a is not None or pat_a is not None)) and (
                 act_b is not None and (agt_b is not None or pat_b is not None)
             )
             couverture.append(1 if couv else 0)
 
-            # Invariance stricte = identité parfaite et pas de None
+            # Invariance stricte = triplets identiques, aucun None (agent, action et patient présents)
             strict = (
                 (agt_a == agt_b)
                 and (act_a == act_b)
@@ -244,7 +294,7 @@ def evaluate_pipeline(tsv_path, amr_txt_path=None):
             )
             strict_matches.append(1 if strict else 0)
 
-            # Invariance souple = tolérance sur omission (ex. agent implicite)
+            # Invariance souple = même action ; agent et patient égaux, sauf si l'un des deux côtés est None
             soft = (
                 (act_a is not None and act_a == act_b)
                 and (agt_a is None or agt_b is None or agt_a == agt_b)
@@ -261,7 +311,9 @@ def evaluate_pipeline(tsv_path, amr_txt_path=None):
         cov_count = sum(couverture)
         strict_cov_rate = (np.mean(strict_on_cov) * 100) if cov_count > 0 else 0.0
 
-        # Témoin négatif (permutation aléatoire des triplets B)
+        # Témoin négatif on compare chaque A à un B tiré au hasard (permutation) :
+        #   le taux obtenu est le niveau de "coïncidence" qu'il faut dépasser pour que
+        #   les scores d'invariance aient un sens
         rng = np.random.default_rng(42)
         perm_idx = rng.permutation(n)
         neg_matches = [
@@ -309,7 +361,9 @@ def evaluate_pipeline(tsv_path, amr_txt_path=None):
         print()
   
 
-    # Test statistique de McNemar exact (sur l'invariance stricte)
+    # McNemar : on ne regarde que les paires discordantes (dep seul / amr seul).
+    # Si les deux systèmes étaient équivalents, chaque cas discordant serait
+    # pile ou face (p = 0,5) --> test binomial exact bilatéral
     print("=== Test statistique de McNemar exact (Invariance stricte) ===")
     both_ok = int(((df["dep_strict"] == 1) & (df["amr_strict"] == 1)).sum())
     dep_only = int(((df["dep_strict"] == 1) & (df["amr_strict"] == 0)).sum())
