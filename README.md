@@ -1,16 +1,13 @@
-## WIP : 
-
 # L'AMR est-elle plus robuste que la syntaxe face aux reformulations ?
 
-Projet du cours *Syntaxe et Sémantique* (M2 IdL, UGA, 2026).
-
+Projet du cours *Syntaxe et Sémantique* (M2 IdL, UGA, 2026).  
 Auteurs : Yacine Merazga, Darya Zdrelyuk, Caroline Gallo
 
 ## Objectif
 
 Comparer deux systèmes de règles qui extraient un triplet **(Agent, Action, Patient)** à partir de phrase en anglais : 
 1. **Approche syntaxique** (`spaCy`) : règles de parcours sur les arbres de dépendances syntaxiques (schéma Universal Dependencies).
-2. **Approche sémantique** (`AMRlib` + `Penman`) : extraction des rôles argumentaux ProBank (`:ARG0`, `:ARG1`, `:ARG2`) sur des graphes sémantiques *Abstract meaning Representationµ (AMR).
+2. **Approche sémantique** (`AMRlib` + `Penman`) : extraction des rôles argumentaux PropBank (`:ARG0`, `:ARG1`, `:ARG2`) sur des graphes sémantiques *Abstract Meaning Representation* (AMR).
 
 On évalue la cohérence d'invariance des deux systèmes sur des paires de phrases à implication mutuelle présentant une alternance de diathèse actif/passif (ex. *« A girl is playing a flute »* / *« A flute is being played by a girl »*).
 
@@ -21,7 +18,7 @@ On évalue la cohérence d'invariance des deux systèmes sur des paires de phras
 ## Installation
 
 ```bash
-git clone [https://github.com/GalloCa/dependancies-vs-amr.git](https://github.com/GalloCa/dependancies-vs-amr.git)
+git clone https://github.com/GalloCa/dependancies-vs-amr.git
 cd dependancies-vs-amr
 
 python -m venv .venv
@@ -42,12 +39,12 @@ python scripts/download_data.py          # télécharge et crée data/SICK.txt
 
 ### Protocole de sélection et filtrage (`scripts/build_corpus.py`)
 
-A partir des 9840 paires du corpus SICK, un filtrage déterministe (graine aléatoire 42) a été appliqué :
+A partir des 9840 paires du corpus SICK, un filtrage déterministe (graine aléatoire = 2026) a été appliqué :
 
-   1. **Implication mutuelle stricte** : conservation des paires annontées `A_entails_B` et `B_entails_A` (1300 paires).
+   1. **Implication mutuelle stricte** : conservation des paires annotées `A_entails_B` et `B_entails_A` (1300 paires).
    2. **Alternance actif / passif** : exactement une phrase au passif (`nsubjpass`) et une phrase à la voix active (331 paires).
    3. **Même pivot verbal** : lemme verbal principal identique à l'actif et au passif (307 paires)
-   4. **Conservation lexicale** : exclusion des paires présentant un changement de noms,k afin d'isoler les transformations purement syntaxique.
+   4. **Conservation lexicale** : exclusion des paires présentant un changement de noms, afin d'isoler les transformations purement syntaxiques.
    5. **Catégorisation linguistique et déduplication** :
       - Plafond de 4 paires max par lemme verbal pour éviter qu'un petit nombre de verbes fréquents ne domine le corpus.
       - Filtrage des quasi doublons lexicaux
@@ -61,7 +58,14 @@ A partir des 9840 paires du corpus SICK, un filtrage déterministe (graine aléa
 - Équilibre des voix (`passive_side`) : 38 paires avec le passif en phrase A (47,5 %) et 42 paires avec le passif en phrase B (52,5 %).
 - Colonnes exportées : `pair_ID`, `sentence_A`, `sentence_B`, `relatedness_score`, `passive_side`, `verb_lemma`, `categories`.
 
-## A rajouter partition du corpus
+## Partition du corpus
+
+| Catégorie linguistique (`categories`) | Effectif ($n$) | Part du corpus | Description
+| :--- | :---: | :---: | :--- |
+| `voix_simple` | 70 | 87.50% | Alternance canonique actif/passif avec complément d'agent explicite (`by`) |
+| `rich_structure` | 7 | 8.75% | Structures complexes / passif sans agent explicite en `by` |
+| `datif` | 2 | 2.50% | Constructions ditransitives / alternances datives (`to` / `dative`, ex. paire `1607`) |
+| `prepositional_object` | 1 | 1.25% | Verbes à complément d'objet prépositionnel (`at`, `on`, `into`, ex. paire `4786`) |
 
 --- 
 
@@ -70,18 +74,18 @@ A partir des 9840 paires du corpus SICK, un filtrage déterministe (graine aléa
 dependancies-vs-amr/
 ├── README.md
 ├── requirements.txt
-├── download_data.py          # Téléchargement automatique du corpus SICK
 ├── scripts/                  # Scripts du pipeline (version 80 paires)
+│   ├── download_data.py      # Téléchargement automatique du corpus SICK
 │   ├── build_corpus.py       # Filtrage, catégorisation et constitution de selection/corpus.tsv
 │   ├── dependencies.py       # Extracteur syntaxique (spaCy)
 │   ├── amr.py                # Extracteur sémantique (AMRlib + Penman)
 │   ├── main.py               # Exécution complète et génération des triplets
-│   └── evaluate.py           # Statistiques, Bootstrap, McNemar, Overlap & SMATCH
+│   ├── evaluate.py           # Statistiques, Bootstrap, McNemar, Overlap & SMATCH
+│   └── visualise_amr.py      # (Optionnel) Dessin HTML des graphes AMR via Graphviz
 ├── selection/                # Sélection figée des paires de test (corpus.tsv)
 ├── data/                     # Corpus brut téléchargé (non versionné)
-└── output/                   # Sorties générées (triplets, graphes AMR, métriques, erreurs)
+└── output/                   # Sorties générées (triplets, graphes AMR, métriques, erreurs)                  
 ```
-
 ---
 
 ## Analyse en dépendances et en AMR
@@ -91,7 +95,7 @@ Cette partie lit les paires de phrases de `selection/corpus.tsv`. Pour chaque ph
 ### Fichiers (`scripts`)
 
 | Fichier | Rôle |
-|---|---|
+|:---|:---|
 | `download_data.py` | télécharge le corpus SICK dans `data/` |
 | `build_corpus.py` | regénère une sélection de paires actif/passif à partir de SICK |
 | `main.py` | lit le TSV d'entrée, lance les deux analyses et écrit les fichiers de sortie |
@@ -103,7 +107,7 @@ Cette partie lit les paires de phrases de `selection/corpus.tsv`. Pour chaque ph
 
 1. Bibliothèques Python (depuis la racine du dépôt) :
    ```bash
-   pip install -r scripts/requirements.txt
+   pip install -r requirements.txt
    ```
 2. Modèle spaCy :
    ```bash
@@ -159,13 +163,13 @@ Le script lit `output/graphes_amr.txt` et écrit `output/graphes_amr_image.html`
 
 **`output/corpus_output.tsv`** : une ligne par paire de phrases.
 
-- `pair_id`, `relatedness_score` : identifiant et score de proximité repris de SICK
-- `phr_a` : la phrase A
-- `dep_phr_a` : le triplet complet en dépendances, puis `agent_dep_phr_a`, `action_dep_phr_a`, `patient_dep_phr_a` : ses éléments séparés
-- `amr_phr_a`, `agent_amr_phr_a`, `action_amr_phr_a`, `patient_amr_phr_a` : la même chose en AMR
-- les mêmes colonnes pour la phrase B (`phr_b`, `dep_phr_b`, etc.)
+   - `pair_id`, `relatedness_score` : identifiant et score de proximité repris de SICK
+   - `phr_a` : la phrase A
+   - `dep_phr_a` : le triplet complet en dépendances, puis `agent_dep_phr_a`, `action_dep_phr_a`, `patient_dep_phr_a` : ses éléments séparés
+   - `amr_phr_a`, `agent_amr_phr_a`, `action_amr_phr_a`, `patient_amr_phr_a` : la même chose en AMR
+   - les mêmes colonnes pour la phrase B (`phr_b`, `dep_phr_b`, etc.)
 
-`None` signifie que les règles n'ont pas trouvé l'élément (par exemple, pas de patient). Attention : relu avec pandas, `None` devient une case vide (`NaN`), et `NaN == NaN` vaut `False`.
+   `None` signifie que les règles n'ont pas trouvé l'élément (par exemple, pas de patient). Attention : relu avec pandas, `None` devient une case vide (`NaN`), et `NaN == NaN` vaut `False`.
 
 **`output/graphes_amr.txt`** : les 160 graphes AMR au format Penman, séparés par une ligne vide. Chaque graphe est précédé d'une ligne `# ::id <pair_ID>_A` (ou `_B`) qui permet de le retrouver, et d'une ligne `# ::snt` avec la phrase. Le fichier peut être relu avec `penman.load(...)`.
 
@@ -185,7 +189,7 @@ Le script lit `output/graphes_amr.txt` et écrit `output/graphes_amr_image.html`
 ### Règles d'extraction
 
 | Élément | Dépendances | AMR |
-|---|---|---|
+|:---|:---:|:---:|
 | **Action** | lemme de la racine (`ROOT`) | concept de la racine du graphe |
 | **Agent**, actif | enfant `nsubj` de la racine | concept de l'enfant `:ARG0` de la racine |
 | **Agent**, passif | enfant `pobj` de l'enfant `agent` | idem (`:ARG0`) |
@@ -195,7 +199,7 @@ Le script lit `output/graphes_amr.txt` et écrit `output/graphes_amr_image.html`
 | **Négation**, option désactivée | enfant `neg` de la racine | attribut `:polarity -` de la racine |
 | **Normalisation** | lemmes en minuscules | concepts en minuscules, sans numéro de sens (`play-11` → `play`) |
 
-Côté `spaCy`, une phrase est traitée comme passive si la racine a un enfant `nsubjpass`. Côté AMR, il n'y a pas de cas particulier pour le passif.
+> Côté `spaCy`, une phrase est traitée comme passive si la racine a un enfant `nsubjpass`. Côté AMR, il n'y a pas de cas particulier pour le passif.
 
 ### Options désactivées : négation et `:ARG2`
 
@@ -210,6 +214,7 @@ Deux règles sont écrites dans le code mais désactivées (en commentaire). Pou
 
 Si un seul fichier est modifié, les colonnes du TSV seront décalées, ou le script s'arrêtera avec une `IndexError`.
 
+ ---
 
 ## Résultats et analyse 
 
@@ -217,7 +222,7 @@ L'évaluation automatique (`scripts/evaluate.py`) mesure la capacité des deux s
 
 1. **Caractérisation globale du corpus et métriques d'invariance**
    - **Overlap lexical moyen (Jaccard sur lemmes pleins)** : 98,54% - IC 95% : [97,0% - 99, 7%]
-   - **Score SMATCH F1 moyen (`AMR_A` vs `AMR_B`)** : 90,24 % — IC 95 % : [87,4 % – 92,9 %]
+   - **Score SMATCH F1 moyen (`AMR_A` vs `AMR_B`)** : 90,24 % — IC 95 % : [87,4 % – 92,9 %]  
 
 
 **Tableau récapitulatif**
@@ -226,60 +231,69 @@ L'évaluation automatique (`scripts/evaluate.py`) mesure la capacité des deux s
 | :--- | :---: | :---: | :--- |
 | *Couverture* | *100,00 %* (80/80) | *93,75 %* (75/80) | Le système trouve au moins une action et un participant dans les deux phrases. |
 | *Invariance stricte* | *82,50 %* (66/80) | *77,50 %* (62/80) | Le triplet complet (Agent, Action, Patient) est strictement identique à l'actif et au passif. |
-| Intervalle de confiance (95 %) | [73,8 % – 90,0 %] | [67,5 % – 86,2 %] | Marge d'incertitude statistique (calculée par bootstrap sur 10 000 tirages). |
+| *Intervalle de confiance (95 %)* | [73,8 % – 90,0 %] | [68,7 % – 86,2 %] | Marge d'incertitude statistique (calculée par bootstrap sur 10 000 tirages). |
 | *Invariance stricte (paires couvertes)* | *82,50 %* (66/80) | *82,67 %* (62/75) | Taux de réussite uniquement sur les phrases que le système a réussi à analyser. |
 | *Invariance souple* | *93,75 %* (75/80) | *86,25 %* (69/80) | Tolère l'absence d'un participant implicite (ex. disparition de someone au passif). |
 | *Témoin négatif (hasard)* | 1,25 % (1/80) | 1,25 % (1/80) | Score obtenu en mélangeant les phrases au hasard (vérifie que les résultats ne sont pas dus au hasard). |
+  
 
  2. **Analyse croisée**
 
+| Catégorie de paires | Effectif ($n$) | Part du corpus | Overlap lexical | SMATCH F1 |
+| :--- | :---: | :---: | :---: | :--- |
+| Succès simultané | 59 | 73,75% | 99,2% | 93,1% |
+| Succès spaCy seul | 7 | 8,75% | 100% | 79,4% |
+| Succès AMRlib seul | 3 | 3,75% | 100% | 95,8% |
+| Echec simultané | 11 | 13,75% | 93,9% | 80,4% |
 
-| Catégorie de paires | Effectif (n) | Part du corpus | Overlap lexical | SMATCH F1
-|Succès simultané | 59 | 73.75% | 99.2% | 93.1%
-|Succès spaCy seul | 7 | 8.75% | 100% | 79.4%
-|Succès AMRlib seul | 3 | 3.75% | 100% | 95.8%
-|Echec simultané | 11 | 13.75% | 93.9% | 80.4%
+
 
 3. **Test statistique (McNemar exact)**
 
 Pour vérifier si l'écart de 5 points entre spaCy (82,50 %) et AMRlib (77,50 %) est réel ou dû à la taille de l'échantillon :
-* *Les deux réussissent* : 59 paires (73,75 %)
-* *spaCy réussit seul* : 7 paires (8,75 %)
-* *AMRlib réussit seul* : 3 paires (3,75 %)
-* *Les deux échouent* : 11 paires (13,75 %)
-* *p-value exacte = 0,3438* ($p \ge 0,05$) : *la différence entre les deux systèmes n'est pas statistiquement significative.*
+   * *Les deux réussissent* : 59 paires (73,75 %)
+   * *spaCy réussit seul* : 7 paires (8,75 %)
+   * *AMRlib réussit seul* : 3 paires (3,75 %)
+   * *Les deux échouent* : 11 paires (13,75 %)
+   * *p-value exacte = 0,3438* ($p \ge 0,05$) : *la différence entre les deux systèmes n'est pas statistiquement significative.*  
 
 
 4. **Enseignement principaux** 
 
- - **Équivalence globale des performances ($p = 0{,}3438$)** : Sur les paires effectivement couvertes, AMRlib atteint 82,67 % d'invariance stricte, soit un niveau quasi identique à spaCy (82,50 %).
- - **Diagnostic par croisement Overlap lexical / SMATCH F1** :
-      - Lorsque `spaCy` gagne seul (`DEP=1, AMR=0`), l'overlap lexical est de **100 %**, mais le **SMATCH F1 chute à 79,4 %** : l'échec provient directement de la génération neuronale d'AMRlib (hallucinations lexicales ou nœud de coordination `and`) et non d'une asymétrie du corpus.
-      - Lorsque `AMRlib` gagne seul (`DEP=0, AMR=1`), le **SMATCH F1 culmine à 95,8 %** : le graphe sémantique absorbe les restructurations syntaxiques là où les règles locales de surface décrochent.
-      - Lorsque les deux systèmes échouent (`DEP=0, AMR=0`), **l'overlap lexical baisse à 93,9 %**, confirmant des asymétries d'information propres aux paires NLI de SICK.
- - **Effet des pronoms indéfinis (`someone`, `something`)** : Le passage à l'invariance souple fait gagner +11,25 pts à spaCy et +8,75 pts à AMRlib, montrant que de nombreux échecs stricts proviennent de l'effacement légitime d'un agent vague à la voix passive.
+   - **Équivalence globale des performances ($p = 0{,}3438$)** : Sur les paires effectivement couvertes, AMRlib atteint 82,67 % d'invariance stricte, soit un niveau quasi identique à spaCy (82,50 %).
+   - **Diagnostic par croisement Overlap lexical / SMATCH F1** :
+         - Lorsque `spaCy` gagne seul (`DEP=1, AMR=0`), l'overlap lexical est de **100 %**, mais le **SMATCH F1 chute à 79,4 %** : l'échec provient directement de la génération neuronale d'AMRlib (hallucinations lexicales ou nœud de coordination `and`) et non d'une asymétrie du corpus.
+         - Lorsque `AMRlib` gagne seul (`DEP=0, AMR=1`), le **SMATCH F1 culmine à 95,8 %** : le graphe sémantique absorbe les restructurations syntaxiques là où les règles locales de surface décrochent.
+         - Lorsque les deux systèmes échouent (`DEP=0, AMR=0`), **l'overlap lexical baisse à 93,9 %**, confirmant des asymétries d'information propres aux paires NLI de SICK.
+   - **Effet des pronoms indéfinis (`someone`, `something`)** : Le passage à l'invariance souple fait gagner +11,25 pts à spaCy et +8,75 pts à AMRlib, montrant que de nombreux échecs stricts proviennent de l'effacement légitime d'un agent vague à la voix passive.
 
 5. **Typologie des 21 échecs (`output/evaluation_failures.tsv`)**
 
-- **Passifs tronqués / pronoms indéfinis (5 paires — IDs `3536`, `3564`, `3626`, `4981`, `5642`)** : *Effacement de someone / something au passif (« Someone is cooking okra » $\rightarrow$ « Okra is being cooked *»), intégralement résolu par l'invariance souple.
-- **Coordinations verbales en `and` (5 paires — IDs `391`, `1071`, `4784`, `6515`, `7311`)** : L'opérateur `and` devient le nœud racine du graphe AMR (`(None, 'and', None)`), tandis que spaCy retient parfois un verbe secondaire (wear au lieu de smoke sur la paire `7311`).
-- **Altérations lexicales du décodeur seq2seq AMRlib (5 paires — IDs `2892`, `3080`, `3506`, `5401`, `5464`)** : Hallucinations ou troncatures au passif (*broccoli* $\rightarrow$ `ccoli` sur `3080`, *grass* $\rightarrow$ `ass` sur `5464`, *weights* $\rightarrow$ `light` sur `2892`, *skewers* $\rightarrow$ `spoon` sur `5401`).
-- **Décrochages syntaxiques de spaCy (4 paires — IDs `2312`, `3248`, `4786`, `8100`)** :
-   - *Alternance instrumentale (`2312`)* : Sur « *A camera is being hammered onto the nail by the man* » vs « *The man is hammering a nail with a camera* », spaCy inverse le patient (`camera` vs `nail`), alors qu'AMR reconstruit fidèlement (`'man', 'hammer', 'nail'`).
-   - *Ambiguïté participiale (`3248`)* : spaCy étiquette boiling comme adjectif dans « *A woman is boiling eggs* » (`('woman', 'be', None)`), tandis qu'AMR extrait `('woman', 'boil', 'egg')`.
-   - *Objet prépositionnel (`4786`)* : Sur « *A woman is riding on an elephant* », spaCy ne capture pas le complément indirect introduit par `on`, alors qu'AMR projette directement `elephant` sur `:ARG1`.
+   - **Passifs tronqués / pronoms indéfinis (5 paires — IDs `3536`, `3564`, `3626`, `4981`, `5642`)** : Effacement de `someone` / `something` au passif (« *Someone is cooking okra* » $\rightarrow$ « *Okra is being cooked* »), intégralement résolu par l'invariance souple.
+   - **Coordinations verbales en `and` (5 paires — IDs `391`, `1071`, `4784`, `6515`, `7311`)** : L'opérateur `and` devient le nœud racine du graphe AMR (`(None, 'and', None)`), tandis que spaCy retient parfois un verbe secondaire (`wear` au lieu de `smoke` sur la paire `7311`).
+   - **Altérations lexicales du décodeur seq2seq AMRlib (5 paires — IDs `2892`, `3080`, `3506`, `5401`, `5464`)** : Hallucinations ou troncatures au passif (*broccoli* $\rightarrow$ `ccoli` sur `3080`, *grass* $\rightarrow$ `ass` sur `5464`, *weights* $\rightarrow$ `light` sur `2892`, *skewers* $\rightarrow$ `spoon` sur `5401`).
+   - **Décrochages syntaxiques de spaCy (4 paires — IDs `2312`, `3248`, `4786`, `8100`)** :
+      - *Alternance instrumentale (`2312`)* : Sur « *A camera is being hammered onto the nail by the man* » vs « *The man is hammering a nail with a camera* », spaCy inverse le patient (`camera` vs `nail`), alors qu'AMR reconstruit fidèlement (`'man', 'hammer', 'nail'`).
+      - *Ambiguïté participiale (`3248`)* : spaCy étiquette `boiling` comme adjectif dans « *A woman is boiling eggs* » (`('woman', 'be', None)`), tandis qu'AMR extrait `('woman', 'boil', 'egg')`.
+      - *Objet prépositionnel (`4786`)* : Sur « *A woman is riding on an elephant* », spaCy ne capture pas le complément indirect introduit par `on`, alors qu'AMR projette directement `elephant` sur `:ARG1`.
 
+---
 
-## Limites (à compléter)
+## Limites et perspectives 
 
-- Une seule transformation étudiée (alternance actif/passif), sur des phrases courtes.
-- Une partie des paires de SICK est construite par transformation automatique de phrases d'origine.
-- 80 paires : seuls des écarts nets sont interprétables.
-- Les résultats dépendent de la qualité des deux parseurs.
+- **Transformation unique** : l'étude se concentre sur l'alternance actif/passif sur des phrases descriptives courtes issues de SICK (dont une partie est construite par transformation automatique).
+- **Taille de l'échantillon ($N = 80$)** : Permet une analyse qualitative exhaustive et des tendances claires mais limite la puissance statistique pour détecter de faibles écarts.
+- **Dépendance aux parseurs** : les résultats reflètent conjointement les règles d'extraction et les erreurs intrinsèques de `spaCy` et d'`AMRlib`.
+- **Perspectives** : Déplier systématiquement les branches `:op1` et `:op2` lorsque la racine AMR est un noeud `and`, et étendre l'évaluation à d'autres transformations.
 
-## Référence
+---
 
-Marelli et al. (2014), *A SICK cure for the evaluation of compositional distributional semantic
-models*. Corpus : https://zenodo.org/record/2787612 (licence : voir la page du corpus).
+## Références
 
-spacy et amr pennman (?)
+* **Corpus SICK** : Marelli, M., Menini, S., Baroni, M., Bentivogli, L., Bernardi, R., & Zamparelli, R. (2014). A SICK cure for the evaluation of compositional distributional semantic models. In Proceedings of LREC 2014. [Lien Zenodo](https://zenodo.org/records/2787612)
+* **AMR (Abstract Meaning Representation)** : Banarescu, L., Bonial, C., Hermjakob, U., Knight, K., O'Gorman, T., & Palmer, M. (2013). Abstract Meaning Representation for Sembanking. In Proceedings of the 7th Linguistic Annotation Workshop. 
+* **SMATCH** : Cai, S., & Knight, K. (2013). Smatch: an Evaluation Metric for Semantic Feature Structures. In Proceedings of ACL 2013.
+* **spaCy** : Honnibal, M., & Montani, I. (2017). spaCy 2: Natural language understanding with Bloom embeddings, convolutional neural networks and incremental parsing. [spacy.io](https://spacy.io/).
+* **Penman & AMRlib** :
+   - Bibliothèque Python Penman : Goodman (2020), [Penman: An AMR Library](https://github.com/goodmami/penman).
+   - Bibliothèque AMRlib : [amrlib documentation](https://github.com/bjascob/amrlib).
