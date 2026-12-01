@@ -1,10 +1,10 @@
-# modules
 """
 Module amr : définit la classe AMR, qui analyse une phrase en AMR avec amrlib,
 lit le graphe avec Penman et extrait un triplet (agent, action, patient).
 Ce module est importé par main.py ; il ne se lance pas tout seul.
 """
 
+# Module
 import penman
 
 class AMR:
@@ -15,13 +15,13 @@ class AMR:
         phrase : phrase (str) en lecture seule
 
     Méthodes publiques :
-        concept_digit : concept_digit : reçoit un concept AMR (str) ; renvoie le concept sans son
+        concept_digit : reçoit un concept AMR (str) ; renvoie le concept sans son
                         numéro de sens final (ex. play-11 -- > play, look-up-01 --> look-up), 
                         ou le concept inchangé s'il n'a pas de numéro (ex. girl)
         find_concept  : reçoit une variable du graphe (str, ex. g) ; renvoie le
                         concept de cette variable, sans numéro de sens et en
                         minuscules, ou None si la phrase ne la contient pas
-        find_argument : reçoit une variable (str) et un role AMR (str) ;
+        find_argument : reçoit une variable (str) et un rôle AMR (str) ;
                         renvoie la variable de l'enfant relié à cette variable par
                         ce role, peut renvoyer None si la phrase ne contient pas 
                         de variable ou si aucun arc ne porte ce role
@@ -33,7 +33,7 @@ class AMR:
                         de racine.
 
     Attributs privés:
-        parsed_phrase : le graphe AMR en texte au format Penamt (str), produit par amrlib
+        parsed_phrase : le graphe AMR en texte au format Penamn (str), produit par amrlib
         graph         : le graphe Penman obtenu à partir de la phrase parsée
     """
 

@@ -195,7 +195,7 @@ Le script lit `output/graphes_amr.txt` et écrit `output/graphes_amr_image.html`
 | **Agent**, passif | enfant `pobj` de l'enfant `agent` | idem (`:ARG0`) |
 | **Patient**, actif | enfant `dobj` de la racine | concept de l'enfant `:ARG1` de la racine |
 | **Patient**, passif | enfant `nsubjpass` de la racine | idem (`:ARG1`) |
-| **Patient**, option désactivée | — | concept de l'enfant `:ARG2`, s'il n'y a pas de `:ARG1` |
+| **Patient**, repli si :`:ARG1` absent | — | concept de l'enfant `:ARG2`, s'il n'y a pas de `:ARG1` |
 | **Négation**, option désactivée | enfant `neg` de la racine | attribut `:polarity -` de la racine |
 | **Normalisation** | lemmes en minuscules | concepts en minuscules, sans numéro de sens (`play-11` → `play`) |
 

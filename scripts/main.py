@@ -1,26 +1,25 @@
 """
 Script principal : extrait les triplets (agent, action, patient) des paires de
-phrases de selection/sick_selection.tsv, en dépendances (spaCy) et en AMR
+phrases de selection/corpus.tsv, en dépendances (spaCy) et en AMR
 (amrlib + Penman), et écrit quatre fichiers dans output/ :
-    1) sick_selection_output.tsv : une ligne par paire, avec les triplets des deux systèmes
-    2) graphes_amr.txt           : les graphes AMR au format Penman
-    3) trees_dep_image.html      : une page web avec le dessin de l'arbre de
+    1) corpus_output.tsv       : une ligne par paire, avec les triplets des deux systèmes
+    2) graphes_amr.txt         : les graphes AMR au format Penman
+    3) trees_dep_image.html    : une page web avec le dessin de l'arbre de
                                    dépendances de chaque phrase
-    4) trees_dep_text.txt        : les arbres de dépendances au format Conll
+    4) trees_dep_text.txt      : les arbres de dépendances au format Conll
 
 Usage : depuis le dossier scripts, python main.py
 """
 
-# modules
+# Modules
 import spacy
 import amrlib
 import pandas as pd
-import unidecode
 import os
 from dependencies import Dependencies
 from amr import AMR
 
-# modelès
+# Modelès
 nlp = spacy.load("en_core_web_sm")
 stog = amrlib.load_stog_model()
 
