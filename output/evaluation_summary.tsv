@@ -1,0 +1,15 @@
+metrique	valeur
+n_paires	80.0
+overlap_lexical_moy_pct	98.54
+smatch_f1_moy_pct	90.24
+dep_couverture_pct	100.0
+dep_invariance_stricte_pct	82.5
+dep_invariance_souple_pct	93.75
+amr_couverture_pct	93.75
+amr_invariance_stricte_pct	77.5
+amr_invariance_souple_pct	86.25
+mcnemar_succes_commun	59.0
+mcnemar_dep_seul	7.0
+mcnemar_amr_seul	3.0
+mcnemar_echec_commun	11.0
+mcnemar_p_value	0.3438

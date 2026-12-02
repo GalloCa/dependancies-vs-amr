@@ -1,0 +1,1207 @@
+# ::id 391_A
+# ::snt A man with paint covered clothes is sitting outside in a busy area writing something
+(s / sit-01
+      :ARG1 (m / man
+            :ARG0-of (h / have-03
+                  :ARG1 (c / clothes
+                        :ARG1-of (c2 / cover-01
+                              :ARG2 (p / paint)))))
+      :ARG2 (o / outside)
+      :location (a / area
+            :ARG1-of (b / busy-02))
+      :purpose (w / write-01
+            :ARG0 m
+            :ARG1 (s2 / something)))
+
+# ::id 391_B
+# ::snt A man is wearing clothes that are covered with paint and is sitting outside in a busy area writing something
+(a / and
+      :op1 (w / wear-01
+            :ARG0 (m / man)
+            :ARG1 (c / clothe
+                  :ARG1-of (c2 / cover-01
+                        :ARG2 (p / paint))))
+      :op2 (s / sit-01
+            :ARG1 m
+            :ARG2 (o / outside
+                  :op1 (a2 / area
+                        :ARG1-of (b / busy-01)))
+            :purpose (w2 / write-01
+                  :ARG0 m
+                  :ARG1 (s2 / something))))
+
+# ::id 642_A
+# ::snt A person is climbing a rock with a rope, which is pink
+(c / climb-01
+      :ARG0 (p / person)
+      :ARG1 (r / rock
+            :ARG1-of (p2 / pink-04))
+      :instrument (r2 / rope))
+
+# ::id 642_B
+# ::snt A rock is being climbed by a person with a rope, which is pink
+(c / climb-01
+      :ARG0 (p / person
+            :ARG0-of (h / have-03
+                  :ARG1 (r / rope
+                        :ARG1-of (p2 / pink-04))))
+      :ARG1 (r2 / rock))
+
+# ::id 947_A
+# ::snt Some corndogs are being eaten by two toddlers who are in a wagon, which is really small
+(e / eat-01
+      :ARG0 (t / toddler
+            :quant 2
+            :location (w / wagon
+                  :mod (s / small
+                        :degree (r / really))))
+      :ARG1 (c / corndog
+            :quant (s2 / some)))
+
+# ::id 947_B
+# ::snt Two toddlers are eating corndogs in a wagon, which is really small
+(e / eat-01
+      :ARG0 (t / toddler
+            :quant 2)
+      :ARG1 (c / corndog)
+      :location (w / wagon
+            :mod (s / small
+                  :degree (r / really))))
+
+# ::id 1071_A
+# ::snt A pink shirt with white writing on it is being worn by a girl who is lying in the grass
+(w / wear-01
+      :ARG0 (g / girl
+            :ARG1-of (l / lie-07
+                  :ARG2 (g2 / grass)))
+      :ARG1 (s / shirt
+            :ARG1-of (p / pink-04)
+            :ARG0-of (w2 / write-01)
+            :location-of w2))
+
+# ::id 1071_B
+# ::snt A girl is wearing a pink shirt with white writing on it and is lying in the grass
+(a / and
+      :op1 (w / wear-01
+            :ARG0 (g / girl)
+            :ARG1 (s / shirt
+                  :ARG1-of (p / pink-04)
+                  :ARG1-of (w2 / write-01)
+                  :location-of w2))
+      :op2 (l / lie-07
+            :ARG1 g
+            :ARG2 (g2 / grass)))
+
+# ::id 1333_A
+# ::snt The woman is measuring the other woman
+(m / measure-01
+      :ARG0 (w / woman)
+      :ARG1 (w2 / woman
+            :mod (o / other)))
+
+# ::id 1333_B
+# ::snt A woman is being measured by another woman
+(m / measure-01
+      :ARG0 (w / woman
+            :mod (a / another))
+      :ARG1 (w2 / woman))
+
+# ::id 1378_A
+# ::snt A steak is being rinsed with water by a person
+(r / rinse-01
+      :ARG0 (p / person)
+      :ARG1 (s / steak)
+      :ARG2 (w / water))
+
+# ::id 1378_B
+# ::snt A person is rinsing a steak with water
+(r / rinse-01
+      :ARG0 (p / person)
+      :ARG1 (s / steak)
+      :ARG2 (w / water))
+
+# ::id 1484_A
+# ::snt The oil is being stirred by a man
+(s / stir-01
+      :ARG0 (m / man)
+      :ARG1 (o / oil))
+
+# ::id 1484_B
+# ::snt The man is stirring oil
+(s / stir-01
+      :ARG0 (m / man)
+      :ARG1 (o / oil))
+
+# ::id 1607_A
+# ::snt A snake is being fed a mouse by a man
+(f / feed-01
+      :ARG0 (m / man)
+      :ARG1 (s / snake)
+      :ARG2 (m2 / mouse))
+
+# ::id 1607_B
+# ::snt One man is feeding a mouse to the snake
+(f / feed-01
+      :ARG0 (m / man
+            :quant 1)
+      :ARG1 (m2 / mouse)
+      :ARG2 (s / snake))
+
+# ::id 1705_A
+# ::snt A frog is being held carelessly by a man
+(h / hold-01
+      :ARG0 (m / man)
+      :ARG1 (f / frog)
+      :ARG1-of (c / care-04
+            :polarity -))
+
+# ::id 1705_B
+# ::snt A man is carelessly holding a frog
+(h / hold-01
+      :ARG0 (m / man)
+      :ARG1 (f / frog)
+      :ARG1-of (c / care-04
+            :polarity -))
+
+# ::id 1875_A
+# ::snt The food on the trays is being eaten by the kittens
+(e / eat-01
+      :ARG0 (k / kitten)
+      :ARG1 (f / food
+            :location (t / tray)))
+
+# ::id 1875_B
+# ::snt The kittens are eating the food on the trays
+(e / eat-01
+      :ARG0 (k / kitten)
+      :ARG1 (f / food)
+      :location (t / tray))
+
+# ::id 2273_A
+# ::snt A dog is biting a can
+(b / bite-01
+      :ARG0 (d / dog)
+      :ARG1 (c / can))
+
+# ::id 2273_B
+# ::snt A can is being bitten by a dog
+(b / bite-01
+      :ARG0 (d / dog)
+      :ARG1 (c / can))
+
+# ::id 2312_A
+# ::snt A camera is being hammered onto the nail by the man
+(h / hammer-02
+      :ARG0 (m / man)
+      :ARG1 (n / nail)
+      :ARG2 (c / camera))
+
+# ::id 2312_B
+# ::snt The man is hammering a nail with a camera
+(h / hammer-01
+      :ARG0 (m / man)
+      :ARG1 (n / nail)
+      :ARG2 (c / camera))
+
+# ::id 2346_A
+# ::snt A man is pouring a plate of shredded cheese into a pot of sauce
+(p / pour-01
+      :ARG0 (m / man)
+      :ARG1 (c / cheese
+            :ARG1-of (s / shred-01)
+            :part (p2 / plate))
+      :ARG2 (p3 / pot
+            :consist-of (s2 / sauce)))
+
+# ::id 2346_B
+# ::snt A man is pouring a plate of cheese which is shredded into a pot of sauce
+(p / pour-01
+      :ARG0 (m / man)
+      :ARG1 (c / cheese
+            :quant (p2 / plate)
+            :ARG1-of (s / shred-01
+                  :prep-into (p3 / pot
+                        :consist-of (s2 / sauce))))
+      :ARG2 p2)
+
+# ::id 2379_A
+# ::snt A person is slicing a carrot into pieces
+(s / slice-01
+      :ARG0 (p / person)
+      :ARG1 (c / carrot)
+      :ARG4 (p2 / piece))
+
+# ::id 2379_B
+# ::snt A carrot is being sliced into pieces by a person
+(s / slice-01
+      :ARG0 (p / person)
+      :ARG1 (c / carrot)
+      :ARG4 (p2 / piece))
+
+# ::id 2684_A
+# ::snt A person is cutting a capsicum into pieces
+(c / cut-01
+      :ARG0 (p / person)
+      :ARG1 (c2 / capicum)
+      :ARG4 (p2 / piece))
+
+# ::id 2684_B
+# ::snt A capsicum is being cut into pieces by a person
+(c / cut-01
+      :ARG0 (p / person)
+      :ARG1 (c2 / capicum)
+      :ARG2 (p2 / piece))
+
+# ::id 2704_A
+# ::snt Noodles are being boiled in water by a woman
+(b / boil-01
+      :ARG0 (w / woman)
+      :ARG1 (n / noodle)
+      :ARG2 (w2 / water))
+
+# ::id 2704_B
+# ::snt A woman is boiling noodles in water
+(b / boil-01
+      :ARG0 (w / woman)
+      :ARG1 (n / noodle)
+      :ARG2 (w2 / water))
+
+# ::id 2892_A
+# ::snt The man is lifting weights
+(l / lift-01
+      :ARG0 (m / man)
+      :ARG1 (w / weight))
+
+# ::id 2892_B
+# ::snt Weights are being lifted by the man
+(l / lift-01
+      :ARG0 (m / man)
+      :ARG1 (l2 / light))
+
+# ::id 3053_A
+# ::snt A man is pouring oil into a skillet
+(p / pour-01
+      :ARG0 (m / man)
+      :ARG1 (o / oil)
+      :ARG2 (s / skillet))
+
+# ::id 3053_B
+# ::snt Oil is being poured into a skillet by a man
+(p / pour-01
+      :ARG0 (m / man)
+      :ARG1 (o / oil)
+      :ARG2 (s / skillet))
+
+# ::id 3080_A
+# ::snt Broccoli is being chopped by a woman
+(c / chop-01
+      :ARG0 (w / woman)
+      :ARG1 (c2 / ccoli))
+
+# ::id 3080_B
+# ::snt A woman is chopping broccoli
+(c / chop-01
+      :ARG0 (w / woman)
+      :ARG1 (b / broccoli))
+
+# ::id 3248_A
+# ::snt A woman is boiling eggs
+(b / boil-01
+      :ARG0 (w / woman)
+      :ARG1 (e / egg))
+
+# ::id 3248_B
+# ::snt Eggs are being boiled by a woman
+(b / boil-01
+      :ARG0 (w / woman)
+      :ARG1 (e / egg))
+
+# ::id 3288_A
+# ::snt A woman is grating carrots
+(g / grat-01
+      :ARG0 (w / woman)
+      :ARG1 (c / carrot))
+
+# ::id 3288_B
+# ::snt Carrots are being grated by a woman
+(g / grate-02
+      :ARG0 (w / woman)
+      :ARG1 (c / carrot))
+
+# ::id 3315_A
+# ::snt A woman is cooking a pork chop which is breaded
+(c / cook-01
+      :ARG0 (w / woman)
+      :ARG1 (c2 / chop-01
+            :ARG1 (p / pork)
+            :ARG1-of (b / bread-01)))
+
+# ::id 3315_B
+# ::snt A woman is cooking a breaded pork chop
+(c / cook-01
+      :ARG0 (w / woman)
+      :ARG1 (c2 / chop-01
+            :ARG1 (p / pork)
+            :ARG1-of (b / bread-01)))
+
+# ::id 3404_A
+# ::snt A person is folding a tortilla
+(f / fold-01
+      :ARG0 (p / person)
+      :ARG1 (t / tortilla))
+
+# ::id 3404_B
+# ::snt A tortilla is being folded by a person
+(f / fold-01
+      :ARG0 (p / person)
+      :ARG1 (t / tortilla))
+
+# ::id 3506_A
+# ::snt Garlic is being diced by the woman
+(d / diced-01
+      :ARG0 (w / woman)
+      :ARG1 (g / Garlic))
+
+# ::id 3506_B
+# ::snt The woman is dicing garlic
+(d / dine-01
+      :ARG0 (w / woman)
+      :ARG1 (g / garlic))
+
+# ::id 3536_A
+# ::snt Someone is cooking okra in a pan
+(c / cook-01
+      :ARG0 (s / someone)
+      :ARG1 (o / okra)
+      :instrument (p / pan))
+
+# ::id 3536_B
+# ::snt Okra is being cooked in a pan
+(c / cook-01
+      :ARG1 (o / okra)
+      :instrument (p / pan))
+
+# ::id 3564_A
+# ::snt Paper is being cut with scissors
+(c / cut-01
+      :ARG1 (p / paper)
+      :instrument (s / scissors))
+
+# ::id 3564_B
+# ::snt Someone is cutting some paper with scissors
+(c / cut-01
+      :ARG0 (s / someone)
+      :ARG1 (p / paper
+            :quant (s2 / some))
+      :instrument (s3 / scissors))
+
+# ::id 3590_A
+# ::snt A man is playing the drum
+(p / play-11
+      :ARG0 (m / man)
+      :ARG2 (d / drum))
+
+# ::id 3590_B
+# ::snt The drums are being played by a man
+(p / play-11
+      :ARG0 (m / man)
+      :ARG1 (d / drum))
+
+# ::id 3626_A
+# ::snt Someone is dropping the meat into a pan
+(d / drop-01
+      :ARG0 (s / someone)
+      :ARG1 (m / meat)
+      :ARG4 (p / pan))
+
+# ::id 3626_B
+# ::snt The meat is being dropped into a pan
+(d / drop-01
+      :ARG1 (m / meat)
+      :ARG4 (p / pan))
+
+# ::id 3637_A
+# ::snt A frog is being handled by the woman
+(h / handle-01
+      :ARG0 (w / woman)
+      :ARG1 (f / frog))
+
+# ::id 3637_B
+# ::snt The woman is handling a frog
+(h / handle-01
+      :ARG0 (w / woman)
+      :ARG1 (f / frog))
+
+# ::id 3657_A
+# ::snt A boy is filling a pitcher with water
+(f / fill-01
+      :ARG0 (b / boy)
+      :ARG1 (p / pitcher)
+      :ARG2 (w / water))
+
+# ::id 3657_B
+# ::snt A pitcher is being filled with water by a boy
+(f / fill-01
+      :ARG0 (b / boy)
+      :ARG1 (p / pitcher)
+      :ARG2 (w / water))
+
+# ::id 3721_A
+# ::snt The person is slicing onions
+(s / slice-01
+      :ARG0 (p / person)
+      :ARG1 (o / onion))
+
+# ::id 3721_B
+# ::snt Onions are being sliced by the person
+(s / slice-01
+      :ARG0 (p / person)
+      :ARG1 (o / Onion))
+
+# ::id 3743_A
+# ::snt A woman is playing a guitar
+(p / play-11
+      :ARG0 (w / woman)
+      :ARG2 (g / guitar))
+
+# ::id 3743_B
+# ::snt A guitar is being played by a woman
+(p / play-11
+      :ARG0 (w / woman)
+      :ARG1 (g / guitar))
+
+# ::id 3761_A
+# ::snt A person is throwing a cat at the ceiling
+(t / throw-01
+      :ARG0 (p / person)
+      :ARG1 (c / cat)
+      :ARG2 (c2 / ceiling))
+
+# ::id 3761_B
+# ::snt A cat is thrown at the ceiling by a person
+(t / throw-01
+      :ARG0 (p / person)
+      :ARG1 (c / cat)
+      :ARG2 (c2 / ceiling))
+
+# ::id 4025_A
+# ::snt A man is breaking tiles with his hands
+(b / break-01
+      :ARG0 (m / man
+            :part (h / hand))
+      :ARG1 (t / tile)
+      :ARG2 h)
+
+# ::id 4025_B
+# ::snt Tiles are being broken with his hands by a man
+(b / break-01
+      :ARG0 (m / man
+            :part (h / hand))
+      :ARG1 (t / tile)
+      :ARG2 h)
+
+# ::id 4109_A
+# ::snt A man is eating a pizza
+(e / eat-01
+      :ARG0 (m / man)
+      :ARG1 (p / pizza))
+
+# ::id 4109_B
+# ::snt A pizza is being eaten by a man
+(e / eat-01
+      :ARG0 (m / man)
+      :ARG1 (p / pizza))
+
+# ::id 4210_A
+# ::snt A woman is stroking a lemur
+(s / stroke-02
+      :ARG0 (w / woman)
+      :ARG1 (l / lemur))
+
+# ::id 4210_B
+# ::snt A lemur is being stroked by a woman
+(s / stroke-01
+      :ARG0 (w / woman)
+      :ARG1 (l / lemur))
+
+# ::id 4398_A
+# ::snt A paper plate is being cut by a man
+(c / cut-01
+      :ARG0 (m / man)
+      :ARG1 (p / plate
+            :consist-of (p2 / paper)))
+
+# ::id 4398_B
+# ::snt A man is cutting a paper plate
+(c / cut-01
+      :ARG0 (m / man)
+      :ARG1 (p / plate
+            :consist-of (p2 / paper)))
+
+# ::id 4499_A
+# ::snt The patient is being helped by the doctor
+(h / help-01
+      :ARG0 (d / doctor)
+      :ARG1 (p / patient))
+
+# ::id 4499_B
+# ::snt The doctor is helping the patient
+(h / help-01
+      :ARG0 (d / doctor)
+      :ARG2 (p / person
+            :ARG1-of (p2 / patient-01)))
+
+# ::id 4784_A
+# ::snt A soda is being opened and drunk by a woman
+(a / and
+      :op1 (o / open-01
+            :ARG0 (w / woman)
+            :ARG1 (s / soda))
+      :op2 (d / drink-01
+            :ARG0 w
+            :ARG1 s))
+
+# ::id 4784_B
+# ::snt A woman is opening a soda and drinking it
+(a / and
+      :op1 (o / open-01
+            :ARG0 (w / woman)
+            :ARG1 (s / soda))
+      :op2 (d / drink-01
+            :ARG0 w
+            :ARG1 s))
+
+# ::id 4786_A
+# ::snt A woman is riding on an elephant
+(r / ride-01
+      :ARG0 (w / woman)
+      :ARG1 (e / elephant))
+
+# ::id 4786_B
+# ::snt An elephant is being ridden by a woman
+(r / ride-01
+      :ARG0 (w / woman)
+      :ARG1 (e / elephant))
+
+# ::id 4878_A
+# ::snt A man is mixing vegetables in a pot
+(m / mix-01
+      :ARG0 (m2 / man)
+      :ARG1 (v / vegetable)
+      :ARG2 (p / pot))
+
+# ::id 4878_B
+# ::snt Vegetables are being mixed in a pot by a man
+(m / mix-01
+      :ARG0 (m2 / man)
+      :ARG1 (v / vegetable)
+      :ARG2 (p / pot))
+
+# ::id 4963_A
+# ::snt Garlic is being chopped by a woman
+(c / chop-01
+      :ARG0 (w / woman)
+      :ARG1 (g / Garlic))
+
+# ::id 4963_B
+# ::snt A woman is chopping garlic
+(c / chop-01
+      :ARG0 (w / woman)
+      :ARG1 (g / garlic))
+
+# ::id 4981_A
+# ::snt Something is being fried by a woman
+(f / fry-01
+      :ARG0 (w / woman)
+      :ARG1 (s / something))
+
+# ::id 4981_B
+# ::snt A woman is frying something
+(f / fry-01
+      :ARG0 (w / woman)
+      :ARG1 (s / something))
+
+# ::id 5050_A
+# ::snt A door is being opened by a man
+(o / open-01
+      :ARG0 (m / man)
+      :ARG1 (d / door))
+
+# ::id 5050_B
+# ::snt A man is opening a door
+(o / open-01
+      :ARG0 (m / man)
+      :ARG1 (d / door))
+
+# ::id 5201_A
+# ::snt Some sticky goo is being pulled out of a bowl by a woman
+(p / pull-out-02
+      :ARG0 (w / woman)
+      :ARG1 (g / goo
+            :ARG1-of (s / sticky-03)
+            :mod (s2 / some))
+      :ARG2 (b / bowl))
+
+# ::id 5201_B
+# ::snt A woman is pulling some sticky goo out of a bowl
+(p / pull-out-02
+      :ARG0 (w / woman)
+      :ARG1 (g / goo
+            :ARG1-of (s / sticky-03)
+            :mod (s2 / some))
+      :ARG2 (b / bowl))
+
+# ::id 5374_A
+# ::snt An octopus is being sliced by a woman
+(s / slice-01
+      :ARG0 (w / woman)
+      :ARG1 (o / octopus))
+
+# ::id 5374_B
+# ::snt A woman is slicing an octopus
+(s / slice-01
+      :ARG0 (w / woman)
+      :ARG1 (o / octopus))
+
+# ::id 5399_A
+# ::snt Eggs are being cracked into a bowl by a woman
+(c / crack-01
+      :ARG0 (w / woman)
+      :ARG1 (e / egg)
+      :location (b / bowl))
+
+# ::id 5399_B
+# ::snt A woman is cracking eggs into a bowl
+(c / crack-01
+      :ARG0 (w / woman)
+      :ARG1 (e / egg)
+      :destination (b / bowl))
+
+# ::id 5401_A
+# ::snt A woman is placing skewers onto a rack
+(p / place-01
+      :ARG0 (w / woman)
+      :ARG1 (s / skewer)
+      :ARG2 (r / rack))
+
+# ::id 5401_B
+# ::snt Skewers are being placed onto a rack by a woman
+(p / place-01
+      :ARG0 (w / woman)
+      :ARG1 (s / spoon)
+      :ARG2 (r / rack))
+
+# ::id 5446_A
+# ::snt A woman is frying fish
+(f / fry-01
+      :ARG0 (w / woman)
+      :ARG1 (f2 / fish))
+
+# ::id 5446_B
+# ::snt Fish is being fried by a woman
+(f / fry-01
+      :ARG0 (w / woman)
+      :ARG1 (f2 / fish))
+
+# ::id 5464_A
+# ::snt Grass is being mowed by a man
+(m / mow-01
+      :ARG0 (m2 / man)
+      :ARG1 (a / ass))
+
+# ::id 5464_B
+# ::snt A man is mowing grass
+(m / mow-01
+      :ARG0 (m2 / man)
+      :ARG1 (g / grass))
+
+# ::id 5561_A
+# ::snt A horse is being ridden by a girl
+(r / ride-01
+      :ARG0 (g / girl)
+      :ARG1 (h / horse))
+
+# ::id 5561_B
+# ::snt A girl is riding a horse
+(r / ride-01
+      :ARG0 (g / girl)
+      :ARG1 (h / horse))
+
+# ::id 5588_A
+# ::snt A cupcake is being eaten by a girl
+(e / eat-01
+      :ARG0 (g / girl)
+      :ARG1 (c / cupcake))
+
+# ::id 5588_B
+# ::snt A girl is eating a cupcake
+(e / eat-01
+      :ARG0 (g / girl)
+      :ARG1 (c / cupcake))
+
+# ::id 5624_A
+# ::snt A chef is cleaning a bowl of soup
+(c / clean-01
+      :ARG0 (c2 / chef)
+      :ARG1 (b / bowl
+            :ARG2-of (s / soup-01)))
+
+# ::id 5624_B
+# ::snt A bowl of soup is being cleaned by a chef
+(c / clean-01
+      :ARG0 (c2 / chef)
+      :ARG1 (b / bowl
+            :consist-of (s / soup)))
+
+# ::id 5642_A
+# ::snt Someone is stirring a pot of chili with a spoon
+(s / stir-01
+      :ARG0 (s2 / someone)
+      :ARG1 (p / pot
+            :consist-of (c / chili))
+      :instrument (s3 / spoon))
+
+# ::id 5642_B
+# ::snt A pot of chili is being stirred by someone with a spoon
+(s / stir-01
+      :ARG0 (s2 / someone)
+      :ARG1 (p / pot
+            :consist-of (c / chili))
+      :instrument (s3 / spoon))
+
+# ::id 5696_A
+# ::snt Some cheese is being put on a pizza by a man
+(p / put-01
+      :ARG0 (m / man)
+      :ARG1 (c / cheese
+            :quant (s / some))
+      :ARG2 (p2 / pizza))
+
+# ::id 5696_B
+# ::snt A man is putting some cheese on a pizza
+(p / put-01
+      :ARG0 (m / man)
+      :ARG1 (c / cheese
+            :quant (s / some))
+      :ARG2 (p2 / pizza))
+
+# ::id 5788_A
+# ::snt A fish is being cut by a man
+(c / cut-01
+      :ARG0 (m / man)
+      :ARG1 (f / fish))
+
+# ::id 5788_B
+# ::snt A man is cutting a fish
+(c / cut-01
+      :ARG0 (m / man)
+      :ARG1 (f / fish))
+
+# ::id 5790_A
+# ::snt A man is slicing a fish
+(s / slice-01
+      :ARG0 (m / man)
+      :ARG1 (f / fish))
+
+# ::id 5790_B
+# ::snt A fish is being sliced by a man
+(s / slice-01
+      :ARG0 (m / man)
+      :ARG1 (f / fish))
+
+# ::id 5824_A
+# ::snt A guitar is being played by a girl
+(p / play-11
+      :ARG0 (g / girl)
+      :ARG1 (g2 / guitar))
+
+# ::id 5824_B
+# ::snt A girl is playing a guitar
+(p / play-11
+      :ARG0 (g / girl)
+      :ARG2 (g2 / guitar))
+
+# ::id 5835_A
+# ::snt A man is riding a motorcycle
+(r / ride-01
+      :ARG0 (m / man)
+      :ARG1 (m2 / motorcycle))
+
+# ::id 5835_B
+# ::snt A motorcycle is being ridden by a man
+(r / ride-01
+      :ARG0 (m / man)
+      :ARG1 (m2 / motorcycle))
+
+# ::id 5905_A
+# ::snt Ingredients are being poured into a bowl by a woman
+(p / pour-01
+      :ARG0 (w / woman)
+      :ARG1 (ii / ingredient)
+      :ARG2 (b / bowl))
+
+# ::id 5905_B
+# ::snt A woman is pouring ingredients into a bowl
+(p / pour-01
+      :ARG0 (w / woman)
+      :ARG1 (ii / ingredient)
+      :ARG2 (b / bowl))
+
+# ::id 6355_A
+# ::snt A woman in a red dress is playing an instrument
+(p / play-11
+      :ARG0 (w / woman
+            :ARG1-of (d / dress-01
+                  :ARG1-of (r / red-02)))
+      :ARG2 (ii / instrument))
+
+# ::id 6355_B
+# ::snt An instrument is being played by a woman in a red dress
+(p / play-11
+      :ARG0 (w / woman
+            :ARG0-of (w2 / wear-01
+                  :ARG1 (d / dress
+                        :ARG1-of (r / red-02))))
+      :ARG1 (ii / instrument))
+
+# ::id 6495_A
+# ::snt The man is taking a picture of himself and another guy
+(t / take-01
+      :ARG0 (m / man)
+      :ARG1 (p / picture-01
+            :ARG1 (a / and
+                  :op1 m
+                  :op2 (g / guy
+                        :mod (a2 / another)))))
+
+# ::id 6495_B
+# ::snt A picture of himself and another guy is being taken by the man
+(t / take-01
+      :ARG0 (m / man)
+      :ARG1 (p / picture
+            :poss (a / and
+                  :op1 m
+                  :op2 (g / guy
+                        :mod (a2 / another)))))
+
+# ::id 6515_A
+# ::snt A girl in a brown dress is being surrounded by children and is closing her eyes
+(a / and
+      :op1 (s / surround-01
+            :ARG1 (c / child)
+            :ARG2 (g / girl
+                  :ARG0-of (w / wear-01
+                        :ARG1 (d / dress
+                              :mod (b / brown)))
+                  :part (e / eye)))
+      :op2 (c2 / close-01
+            :ARG0 g
+            :ARG1 e))
+
+# ::id 6515_B
+# ::snt Children are surrounding a girl in a brown dress who is closing her eyes
+(s / surround-01
+      :ARG1 (c / child)
+      :ARG2 (g / girl
+            :ARG0-of (w / wear-01
+                  :ARG1 (d / dress
+                        :mod (b / brown)))
+            :ARG0-of (c2 / close-01
+                  :ARG1 (e / eye))
+            :part e))
+
+# ::id 6727_A
+# ::snt A child is making a snow ball
+(m / make-01
+      :ARG0 (c / child)
+      :ARG1 (b / ball
+            :mod (s / snow)))
+
+# ::id 6727_B
+# ::snt A snow ball is being made by a child
+(m / make-01
+      :ARG0 (c / child)
+      :ARG1 (b / ball
+            :mod (s / snow)))
+
+# ::id 6785_A
+# ::snt A man is holding a mask in his raised hand
+(h / hold-01
+      :ARG0 (m / man
+            :part (h2 / hand
+                  :ARG1-of (r / raise-01)))
+      :ARG1 (m2 / mask)
+      :ARG2 h2)
+
+# ::id 6785_B
+# ::snt A mask is being held by a man in his raised hand
+(h / hold-01
+      :ARG0 (m / man
+            :part (h2 / hand
+                  :ARG1-of (r / raise-01)))
+      :ARG1 (m2 / mask)
+      :ARG2 h2)
+
+# ::id 6957_A
+# ::snt Music is being performed by four people outdoors
+(p / perform-01
+      :ARG0 (p2 / person
+            :quant 4)
+      :ARG1 (m / music)
+      :location (o / outdoors))
+
+# ::id 6957_B
+# ::snt Four people are performing music outdoors
+(p / perform-01
+      :ARG0 (p2 / person
+            :quant 4)
+      :ARG1 (m / music)
+      :location (o / outdoors))
+
+# ::id 6997_A
+# ::snt An opponent is tackling a soccer player
+(t / tackle-01
+      :ARG0 (p / person
+            :ARG0-of (o / oppose-01))
+      :ARG1 (p2 / person
+            :ARG0-of (p3 / play-01
+                  :ARG1 (s / soccer))))
+
+# ::id 6997_B
+# ::snt A soccer player is being tackled by his opponent
+(t / tackle-01
+      :ARG0 (p / person
+            :ARG0-of (o / oppose-01
+                  :ARG0-of (p2 / play-01
+                        :ARG1 (s / soccer)))
+            :ARG1-of o)
+      :ARG1 p)
+
+# ::id 7035_A
+# ::snt The motocross rider is wearing blue and black pants
+(w / wear-01
+      :ARG0 (p / person
+            :ARG0-of (r / ride-01
+                  :ARG1 (m / motocross)))
+      :ARG1 (a / and
+            :op1 (p2 / pant
+                  :mod (b / blue))
+            :op2 (p3 / pant
+                  :ARG1-of (b2 / black-04))))
+
+# ::id 7035_B
+# ::snt Blue and black pants are being worn by the motocross rider
+(w / wear-01
+      :ARG0 (p / person
+            :ARG0-of (r / ride-01
+                  :ARG1 (m / motorcycle)))
+      :ARG1 (a / and
+            :op1 (p2 / pants
+                  :ARG1-of (b / blue-03))
+            :op2 (p3 / pants
+                  :ARG1-of (b2 / black-04))))
+
+# ::id 7215_A
+# ::snt A colored toy is being carried by a brown dog in the grass
+(c / carry-01
+      :ARG0 (d / dog
+            :ARG1-of (b / brown-02))
+      :ARG1 (t / toy
+            :ARG1-of (c2 / color-01))
+      :location (g / grass))
+
+# ::id 7215_B
+# ::snt A brown dog is carrying a colored toy in the grass
+(c / carry-01
+      :ARG0 (d / dog
+            :mod (b / brown))
+      :ARG1 (t / toy
+            :ARG1-of (c2 / color-01))
+      :location (g / grass))
+
+# ::id 7233_A
+# ::snt A ball is being caught by a dog in mid air
+(c / catch-01
+      :ARG0 (d / dog)
+      :ARG1 (b / ball)
+      :location (a / air
+            :mod (m / mid)))
+
+# ::id 7233_B
+# ::snt A dog is catching a ball in mid air
+(c / catch-01
+      :ARG0 (d / dog)
+      :ARG1 (b / ball)
+      :location (a / air
+            :mod (m / mid)))
+
+# ::id 7311_A
+# ::snt A cigarette is being smoked by the man in the straw hat
+(s / smoke-02
+      :ARG0 (m / man
+            :location (h / hat
+                  :consist-of (s2 / straw)))
+      :ARG1 (c / cigarette))
+
+# ::id 7311_B
+# ::snt A man is wearing a straw hat and smoking a cigarette
+(a / and
+      :op1 (w / wear-01
+            :ARG0 (m / man)
+            :ARG1 (h / hat
+                  :consist-of (s / straw)))
+      :op2 (s2 / smoke-02
+            :ARG0 m
+            :ARG1 (c / cigarette)))
+
+# ::id 7416_A
+# ::snt A dog is chasing a ball on the grass
+(c / chase-01
+      :ARG0 (d / dog)
+      :ARG1 (b / ball)
+      :location (g / grass))
+
+# ::id 7416_B
+# ::snt A ball is being chased by a dog on the grass
+(c / chase-01
+      :ARG0 (d / dog)
+      :ARG1 (b / ball)
+      :location (g / grass))
+
+# ::id 7878_A
+# ::snt Three people are driving ATVs
+(d / drive-01
+      :ARG0 (p / person
+            :quant 3)
+      :ARG1 (v / vehicle
+            :mod (s / sport)
+            :mod (e / electric)))
+
+# ::id 7878_B
+# ::snt ATVs are being driven by three people
+(d / drive-01
+      :ARG0 (p / person
+            :quant 3)
+      :ARG1 (v / vehicle
+            :mod (e / electric)))
+
+# ::id 8093_A
+# ::snt The little boy is riding a bicycle in a race
+(r / ride-01
+      :ARG0 (b / boy
+            :mod (l / little))
+      :ARG1 (b2 / bicycle)
+      :ARG4 (r2 / race-02))
+
+# ::id 8093_B
+# ::snt A bicycle is being ridden by the little boy in a race
+(r / ride-01
+      :ARG0 (b / boy
+            :mod (l / little))
+      :ARG1 (b2 / bicycle)
+      :ARG3 (r2 / race-02))
+
+# ::id 8100_A
+# ::snt Mud is covering a topless woman
+(c / cover-03
+      :ARG0 (p / person
+            :name (n / name
+                  :op1 "Mud"))
+      :ARG1 (w / woman
+            :ARG1-of (p2 / pless-00)))
+
+# ::id 8100_B
+# ::snt A topless woman is being covered in mud
+(c / cover-01
+      :ARG1 (w / woman
+            :ARG0-of (p / pless-00))
+      :ARG2 (m / mud))
+
+# ::id 8298_A
+# ::snt Sunglasses are being worn by a boy
+(w / wear-01
+      :ARG0 (b / boy)
+      :ARG1 (s / sunglasses))
+
+# ::id 8298_B
+# ::snt A boy is wearing sunglasses
+(w / wear-01
+      :ARG0 (b / boy)
+      :ARG1 (s / sunglasses))
+
+# ::id 8525_A
+# ::snt A rainbow afghan is being held by a girl in gold and purple
+(h / hold-01
+      :ARG0 (g / girl
+            :ARG0-of (w / wear-01
+                  :ARG1 (a / and
+                        :op1 (g2 / gold)
+                        :op2 (p / purple))))
+      :ARG1 (a2 / afghan
+            :mod (r / rainbow)))
+
+# ::id 8525_B
+# ::snt A girl in gold and purple is holding a rainbow afghan
+(h / hold-01
+      :ARG0 (g / girl
+            :ARG1-of (c / color-01
+                  :ARG2 (g2 / gold))
+            :ARG1-of (c2 / color-01
+                  :ARG2 (p / purple)))
+      :ARG1 (a / afghan
+            :mod (r / rainbow)))
+
+# ::id 8586_A
+# ::snt An Arabic man is wearing a white hat
+(w / wear-01
+      :ARG0 (m / man
+            :mod (e / ethnic-group
+                  :name (n / name
+                        :op1 "Arabic")))
+      :ARG1 (h / hat
+            :ARG1-of (w2 / white-02)))
+
+# ::id 8586_B
+# ::snt A white hat is being worn by an Arabic man
+(w / wear-01
+      :ARG0 (m / man
+            :mod (e / ethnic-group
+                  :name (n / name
+                        :op1 "Arabic")))
+      :ARG1 (h / hat
+            :ARG1-of (w2 / white-02)))
+
+# ::id 9087_A
+# ::snt A veteran is showing different things from a war to some people
+(s / show-01
+      :ARG0 (v / veteran)
+      :ARG1 (t / thing
+            :ARG1-of (d / differ-02
+                  :ARG2 (w / war)))
+      :ARG2 (p / person
+            :mod (s2 / some)))
+
+# ::id 9087_B
+# ::snt Different things from a war are being shown to some people by a veteran
+(s / show-01
+      :ARG0 (v / veteran)
+      :ARG1 (t / thing
+            :ARG1-of (d / differ-02
+                  :ARG2 (w / war)))
+      :ARG2 (p / person
+            :mod (s2 / some)))
+
+# ::id 9184_A
+# ::snt A ball is being chased by a yellow dog
+(c / chase-01
+      :ARG0 (d / dog
+            :ARG1-of (y / yellow-02))
+      :ARG1 (b / ball))
+
+# ::id 9184_B
+# ::snt A yellow dog is chasing a ball
+(c / chase-01
+      :ARG0 (d / dog
+            :ARG1-of (y / yellow-02))
+      :ARG1 (b / ball))
+
